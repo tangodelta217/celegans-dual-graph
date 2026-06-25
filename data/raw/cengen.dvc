@@ -1,0 +1,6 @@
+outs:
+- md5: 3e9b9d492521e60fa8c073e70e34f626.dir
+  size: 23374601
+  nfiles: 2
+  hash: md5
+  path: cengen

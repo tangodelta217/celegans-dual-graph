@@ -1,0 +1,33 @@
+# Entornos
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Resultados / experimentos (no en git; en DVC/artefactos)
+results/
+mlruns/
+mlartifacts/
+*.db
+
+# Datos versionados con DVC (no con git). Se conservan .gitkeep, READMEs y punteros .dvc
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+!data/**/README.md
+!data/**/*.dvc
+
+# Backups / comprimidos
+*.rar
+*.zip
+*.7z
+
+# Sistema
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/

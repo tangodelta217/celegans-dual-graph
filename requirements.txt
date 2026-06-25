@@ -1,0 +1,42 @@
+# Entorno reproducible — TFM C. elegans (grafo dual)
+# Setup canónico (Windows; máquina de desarrollo del director):
+#     python -m venv .venv            # Python 3.14 (sin --system-site-packages)
+#     .venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+# Entorno permanente: Windows 11 Pro 25H2, i5-14600K,
+# 64 GB RAM, RTX 4070 Ti 12 GB (CUDA), Python 3.14. torch con CUDA (cu126).
+# Nota: en Python 3.14 la CLI de Hydra es incompatible con argparse → usamos OmegaConf.
+
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# --- núcleo numérico / modelo ---
+torch==2.9.0+cu126        # CUDA (RTX 4070 Ti, Ada sm_89). Fase 0 se validó en 2.9.1+cpu.
+numpy==2.4.0
+scipy==1.16.3
+pandas==2.3.3
+matplotlib==3.10.8
+openpyxl==3.1.5           # leer el conectoma de Cook 2019 (.xlsx)
+
+# --- configuración (Hydra/OmegaConf) ---
+omegaconf==2.3.0
+hydra-core==1.3.2         # esquema de config; CLI no usada en Python 3.14
+
+# --- seguimiento de experimentos (MLflow local, backend SQLite) ---
+mlflow==3.14.0
+
+# --- datos (Fase 1): versionado + pila NWB/DANDI ---
+dvc==3.67.1
+pynwb==3.1.3              # leer NWB (atlas Randi, espontáneo WormID)
+h5py==3.16.0
+remfile==0.1.13          # streaming remoto de NWB (espontáneo, sin bajar el TB)
+fsspec==2025.12.0
+dandi==0.76.4            # descarga/streaming desde DANDI Archive
+wormneuroatlas==0.0.7.3  # atlas Randi PROCESADO (dFF/q/occ/kernels) + integración CeNGEN/Ripoll
+
+# --- tests ---
+pytest==9.0.2
+pytest-cov==7.0.0
+
+# Diferido a la extensión Neural ODE (Apéndice III.3): torchdiffeq.
+# PyTorch Geometric NO es necesario (tensores densos enmascarados bastan a N~180).

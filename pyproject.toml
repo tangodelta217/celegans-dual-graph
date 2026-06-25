@@ -1,0 +1,15 @@
+[project]
+name = "tfm-celegans"
+version = "0.0.1"
+description = "Modelo dinámico restringido por conectoma de C. elegans con capa peptidérgica (grafo dual)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# Permite `import src.model...` sin instalar el paquete (layout con src/ como raíz).
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

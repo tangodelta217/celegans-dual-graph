@@ -1,0 +1,6 @@
+outs:
+- md5: db2687dfb93a7582cc84941d5d147f33.dir
+  size: 560696
+  nfiles: 4
+  hash: md5
+  path: peptidergic

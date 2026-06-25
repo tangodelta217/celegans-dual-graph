@@ -1,0 +1,6 @@
+outs:
+- md5: 942fa74335256376b3a7c62a2ad5505a.dir
+  size: 4188190
+  nfiles: 1
+  hash: md5
+  path: connectome

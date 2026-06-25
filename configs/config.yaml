@@ -1,0 +1,36 @@
+# Configuración maestra del modelo (esquema de la especificación, I.8).
+# Un experimento = un archivo de configuración. Este es el esquema de referencia que
+# usarán las Fases 2-3; en Fase 0 el experimento activo es `synth_recovery.yaml`.
+
+data:
+  neurons: head
+  n_neurons: 180
+  dt: 0.5
+
+model:
+  nonlinearity: tanh
+  use_peptidergic: true      # false => baseline anatómico (Fase 2)
+  use_gap: true
+  tau: 1.0
+  tau_pep: 8.0
+  tau_calcium: 2.5
+  alpha: 1.0
+  learn_taus: false
+
+loss:
+  lambda_pep_l1: 1.0e-3
+  lambda_sign: 1.0e-2
+  lambda_reg: 1.0e-4
+  recon: mse+corr
+
+train:
+  optimizer: adamw
+  lr: 1.0e-3
+  unroll_steps: 60
+  grad_clip: 1.0
+  epochs: 200
+  pretrain_spontaneous: true
+
+eval:
+  split: by_pairs
+  seeds: [0, 1, 2, 3, 4]
