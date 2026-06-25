@@ -98,3 +98,8 @@ Python 3.14 · PyTorch 2.9.0. Las versiones exactas están fijadas en
 
 Mariano Millañanco Fernández. Trabajo de Fin de Máster, Máster Universitario en Inteligencia
 Artificial (UTAMED). Director: Pablo Manuel Berná Larrosa.
+
+## Licencia
+
+Código y documentación bajo licencia [MIT](LICENSE). Los datos de terceros conservan sus
+licencias de origen (ver [`data/SOURCES.md`](data/SOURCES.md)) y no se redistribuyen.
